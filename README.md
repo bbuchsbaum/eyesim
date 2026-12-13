@@ -5,7 +5,8 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/bbuchsbaum/eyesim/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bbuchsbaum/eyesim/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/bbuchsbaum/eyesim/actions/workflows/R-CMD-check.yaml/badge.svg?branch=master&event=push)](https://github.com/bbuchsbaum/eyesim/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/bbuchsbaum/eyesim/actions/workflows/pkgdown.yaml/badge.svg?branch=master&event=push)](https://bbuchsbaum.github.io/eyesim/)
 [![Codecov test
 coverage](https://codecov.io/gh/bbuchsbaum/eyesim/branch/master/graph/badge.svg)](https://app.codecov.io/gh/bbuchsbaum/eyesim?branch=master)
 <!-- badges: end -->
@@ -15,14 +16,23 @@ it?** eyesim is an R package that measures how similar two sets of eye
 fixations are, and how much of that similarity belongs to the picture
 rather than to the viewer’s habits. It is written for researchers
 studying memory, attention and scene viewing, and works with fixations
-from any eye tracker. The example below uses synthetic data with a
-deliberately planted study-test similarity difference.
+supplied as screen coordinates from any eye tracker. The example below
+uses synthetic data with a deliberately planted study-test similarity
+difference.
+
+[Documentation](https://bbuchsbaum.github.io/eyesim/) · [Getting
+started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html) ·
+[Fixation
+scoring](https://bbuchsbaum.github.io/eyesim/articles/fixation-reference-scoring.html)
+· [Reference](https://bbuchsbaum.github.io/eyesim/reference/index.html)
+· [Changelog](NEWS.md)
 
 <img src="man/figures/README-hero-1.png" alt="Dot plot of synthetic data with one dot per simulated participant, sorted. Each dot is that participant's mean corrected similarity for studied images minus that for lures. 12 of 12 dots fall to the right of zero; the mean difference is 1.55."  />
 
 ## Installation
 
-eyesim is under development and not yet on CRAN. Install it from GitHub:
+eyesim 0.3.0 is under development and not yet on CRAN. Install it from
+GitHub:
 
 ``` r
 # install.packages("remotes")
@@ -128,17 +138,17 @@ design and controls for shared image content and viewing habits.
 
 ## What eyesim does
 
-| Question | Functions | Guide |
-|:---|:---|:---|
-| Where did people look? | `fixation_group()`, `eye_table()`, `density_by()` | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html) |
-| Is a viewing similar to its template, beyond chance? | `template_similarity()`, `similarity()` | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html) |
-| Do individual fixations favor study locations over controls? | `reference_maps()`, `sample_controls()`, `mismatch_draws()` | [Fixation scoring](https://bbuchsbaum.github.io/eyesim/articles/fixation-reference-scoring.html) |
-| When during a viewing does it match? | `sample_density_time()` | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html) |
-| How often does gaze return to a place? | `fixation_revisits()`, `revisit_summary()` | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html) |
-| Do two scanpaths share shape, order and timing? | `scanpath()`, `multi_match()` (Dewhurst et al., 2012) | [MultiMatch](https://bbuchsbaum.github.io/eyesim/articles/Multimatch.html) |
-| Is gaze consistent across repeats of a stimulus? | `repetitive_similarity()` | [Repetitive similarity](https://bbuchsbaum.github.io/eyesim/articles/RepetitiveSimilarity.html) |
-| What if recall gaze is shrunk or shifted? | `contract_transform()`, `coral_transform()`, `template_similarity_cv()` | [Latent transforms](https://bbuchsbaum.github.io/eyesim/articles/latent-transforms.html) |
-| How much does a recall path identify its image? *(experimental)* | `gaze_weave_cv()`, `gaze_transport_cv()` | [GazeWeave](https://bbuchsbaum.github.io/eyesim/articles/GazeWeave.html) |
+| Question                                                               | Functions                                                               | Guide                                                                                            |
+|:-----------------------------------------------------------------------|:------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------|
+| Where did people look?                                                 | `fixation_group()`, `eye_table()`, `density_by()`                       | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html)                      |
+| Is a viewing similar to its template, beyond chance?                   | `template_similarity()`, `similarity()`                                 | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html)                      |
+| Do individual fixations favor study locations over leave-out controls? | `reference_maps()`, `sample_controls()`, `mismatch_draws()`             | [Fixation scoring](https://bbuchsbaum.github.io/eyesim/articles/fixation-reference-scoring.html) |
+| When during a viewing does it match?                                   | `sample_density_time()`                                                 | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html)                      |
+| How often does gaze return to a place?                                 | `fixation_revisits()`, `revisit_summary()`                              | [Getting started](https://bbuchsbaum.github.io/eyesim/articles/eyesim.html)                      |
+| Do two scanpaths share shape, order and timing?                        | `scanpath()`, `multi_match()` (Dewhurst et al., 2012)                   | [MultiMatch](https://bbuchsbaum.github.io/eyesim/articles/Multimatch.html)                       |
+| Is gaze consistent across repeats of a stimulus?                       | `repetitive_similarity()`                                               | [Repetitive similarity](https://bbuchsbaum.github.io/eyesim/articles/RepetitiveSimilarity.html)  |
+| What if recall gaze is shrunk or shifted?                              | `contract_transform()`, `coral_transform()`, `template_similarity_cv()` | [Latent transforms](https://bbuchsbaum.github.io/eyesim/articles/latent-transforms.html)         |
+| How much does a recall path identify its image? *(experimental)*       | `gaze_weave_cv()`, `gaze_transport_cv()`                                | [GazeWeave](https://bbuchsbaum.github.io/eyesim/articles/GazeWeave.html)                         |
 
 `similarity()` and `template_similarity()` take a `method`: Pearson,
 Spearman or Fisher *z* correlation, cosine, L1, Jaccard, distance
@@ -161,7 +171,7 @@ issues](https://github.com/bbuchsbaum/eyesim/issues).
 `anim_scanpath()` replays a viewing in real time. Here it replays the
 90th-percentile studied trial from the panels above, over its template:
 
-<img src="man/figures/README-anim.gif" width="400" alt="Animation: a participant's eight test fixations appear one at a time over the grey density of where they looked while studying the same image. Most land on the dark centre of the template." />
+<img src="man/figures/README-anim.gif" width="400" alt="Animation: a participant's 18 test fixations appear one at a time over the grey density of where they looked while studying the same image. Most land on the dark centre of the template." />
 
 ## Citation
 
